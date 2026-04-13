@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SNHS Executive Application 2026–2027</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0a1628; --navy-mid: #1a2e4a; --gold: #c9a84c; --gold-light: #e8d5a0;
+    --gold-pale: #fdf8ec; --white: #ffffff; --gray-100: #f4f6fa; --gray-300: #cbd2de;
+    --gray-500: #8492a6; --gray-700: #3d4f65; --text: #1a2e4a; --radius: 10px;
+  }
+  body { font-family: 'DM Sans', sans-serif; background: var(--navy); min-height: 100vh; padding: 48px 20px 80px; color: var(--text); }
+  .page-wrapper { max-width: 720px; margin: 0 auto; }
+  .header { text-align: center; margin-bottom: 40px; }
+  .crest {
+    width: 72px; height: 72px; background: var(--gold); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;
+    font-size: 28px; font-weight: 600; color: var(--navy); font-family: 'DM Serif Display', serif;
+    letter-spacing: -1px; box-shadow: 0 0 0 6px rgba(201,168,76,0.2), 0 0 0 12px rgba(201,168,76,0.08);
+  }
+  .header h1 { font-family: 'DM Serif Display', serif; font-size: 32px; color: var(--white); line-height: 1.1; margin-bottom: 8px; letter-spacing: -0.5px; }
+  .header p { font-size: 14px; color: var(--gold-light); letter-spacing: 2px; text-transform: uppercase; font-weight: 500; }
+  .divider { width: 60px; height: 2px; background: var(--gold); margin: 20px auto 0; border-radius: 2px; }
+  .form-card { background: var(--white); border-radius: 16px; overflow: hidden; box-shadow: 0 24px 64px rgba(0,0,0,0.4); }
+  .section { padding: 32px 40px; border-bottom: 1px solid var(--gray-100); }
+  .section-label {
+    font-size: 10px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--gold-light); }
+  .field { margin-bottom: 24px; }
+  .field:last-child { margin-bottom: 0; }
+  label { display: block; font-size: 13px; font-weight: 600; color: var(--navy-mid); margin-bottom: 8px; letter-spacing: 0.2px; }
+  label .req { color: #c0392b; margin-left: 2px; }
+  label .hint { font-weight: 400; color: var(--gray-500); font-size: 12px; margin-left: 6px; }
+  input[type="text"], input[type="email"], input[type="tel"], textarea {
+    width: 100%; padding: 11px 14px; border: 1.5px solid var(--gray-300); border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--text); background: var(--gray-100);
+    transition: border-color 0.2s, background 0.2s; outline: none; -webkit-appearance: none;
+  }
+  input:focus, textarea:focus { border-color: var(--gold); background: var(--gold-pale); }
+  textarea { resize: vertical; min-height: 100px; line-height: 1.6; }
+  .role-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+  .role-option { position: relative; }
+  .role-option input[type="radio"] { position: absolute; opacity: 0; width: 0; height: 0; }
+  .role-option label {
+    display: flex; align-items: center; gap: 10px; padding: 12px 14px;
+    border: 1.5px solid var(--gray-300); border-radius: var(--radius); cursor: pointer;
+    font-size: 13px; font-weight: 500; color: var(--gray-700); background: var(--gray-100);
+    transition: all 0.18s; margin: 0;
+  }
+  .role-option label::before {
+    content: ''; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--gray-300);
+    flex-shrink: 0; background: white; transition: all 0.18s;
+  }
+  .role-option input:checked + label { border-color: var(--navy); background: var(--navy); color: var(--gold-light); }
+  .role-option input:checked + label::before { background: var(--gold); border-color: var(--gold); box-shadow: inset 0 0 0 3px var(--navy); }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .submit-section { background: var(--navy); padding: 32px 40px; text-align: center; }
+  .submit-btn {
+    display: inline-block; background: var(--gold); color: var(--navy); border: none;
+    padding: 14px 48px; border-radius: 50px; font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 700; letter-spacing: 0.5px; cursor: pointer;
+    transition: all 0.2s; text-transform: uppercase;
+  }
+  .submit-btn:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+  .submit-note { margin-top: 16px; font-size: 12px; color: var(--gray-500); }
+  .deadline-banner {
+    background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 10px; padding: 14px 20px; margin-bottom: 32px; text-align: center;
+    color: var(--gold-light); font-size: 13px; font-weight: 500;
+  }
+  .deadline-banner strong { color: var(--gold); }
+  .success-screen { display: none; text-align: center; padding: 80px 40px; }
+  .success-icon {
+    width: 72px; height: 72px; background: var(--gold); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; margin: 0 auto 24px;
+    font-size: 32px; color: var(--navy);
+  }
+  .success-screen h2 { font-family: 'DM Serif Display', serif; font-size: 28px; color: var(--navy); margin-bottom: 12px; }
+  .success-screen p { color: var(--gray-500); font-size: 15px; line-height: 1.6; }
+  .error-banner {
+    display: none; background: #fdf0f0; border: 1px solid #f5c6c6; border-radius: 10px;
+    padding: 12px 16px; margin-bottom: 20px; color: #c0392b; font-size: 13px; text-align: center;
+  }
+  @media (max-width: 600px) {
+    .section { padding: 24px 20px; }
+    .field-row { grid-template-columns: 1fr; }
+    .submit-section { padding: 24px 20px; }
+    .header h1 { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+  <header class="header">
+    <div class="crest">Σ</div>
+    <h1>Executive Board Application</h1>
+    <p>National Honor Society — Science Chapter</p>
+    <div class="divider"></div>
+  </header>
+
+  <div class="form-card">
+    <div class="success-screen" id="success">
+      <div class="success-icon">&#10003;</div>
+      <h2>Application Submitted!</h2>
+      <p>Thank you for applying to the SNHS Executive Board for 2026&ndash;2027.<br>We&rsquo;ll be in touch soon. Good luck!</p>
+    </div>
+
+    <form id="snhs-form" action="https://formspree.io/f/xeevqlgj" method="POST">
+
+      <div class="section">
+        <div class="deadline-banner">
+          Applications are open for the <strong>2026&ndash;2027 Academic Year</strong>. All fields marked with <span style="color:#c0392b">*</span> are required.
+        </div>
+        <div class="error-banner" id="error-banner">Something went wrong. Please check your connection and try again.</div>
+        <div class="section-label">Personal Information</div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>First Name <span class="req">*</span></label>
+            <input type="text" name="First Name" placeholder="e.g. Jordan" required>
+          </div>
+          <div class="field">
+            <label>Last Name <span class="req">*</span></label>
+            <input type="text" name="Last Name" placeholder="e.g. Smith" required>
+          </div>
+        </div>
+        <div class="field">
+          <label>School Email Address <span class="req">*</span></label>
+          <input type="email" name="Email" placeholder="yourname@school.edu" required>
+        </div>
+        <div class="field">
+          <label>Phone Number <span class="req">*</span></label>
+          <input type="tel" name="Phone Number" placeholder="(555) 000-0000" required>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Role Selection</div>
+        <div class="field">
+          <label>Which executive position are you applying for? <span class="req">*</span></label>
+          <div class="role-grid">
+            <div class="role-option">
+              <input type="radio" name="Role" id="president" value="President" required>
+              <label for="president">President</label>
+            </div>
+            <div class="role-option">
+              <input type="radio" name="Role" id="vp" value="Vice President">
+              <label for="vp">Vice President</label>
+            </div>
+            <div class="role-option">
+              <input type="radio" name="Role" id="treasurer" value="Treasurer">
+              <label for="treasurer">Treasurer</label>
+            </div>
+            <div class="role-option">
+              <input type="radio" name="Role" id="historian" value="Historian">
+              <label for="historian">Historian</label>
+            </div>
+            <div class="role-option">
+              <input type="radio" name="Role" id="pr" value="PR Officer">
+              <label for="pr">PR Officer</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Academic Profile</div>
+        <div class="field">
+          <label>Current GPA <span class="req">*</span> <span class="hint">Weighted, to two decimal places</span></label>
+          <input type="text" name="Weighted GPA" placeholder="e.g. 4.20" required>
+        </div>
+        <div class="field">
+          <label>Current Grade Level <span class="req">*</span></label>
+          <input type="text" name="Grade Level" placeholder="e.g. 11th Grade (Junior)" required>
+        </div>
+        <div class="field">
+          <label>Relevant Science Courses Taken <span class="req">*</span> <span class="hint">List AP, honors, or advanced classes</span></label>
+          <textarea name="Science Courses" placeholder="e.g. AP Biology, AP Chemistry, Honors Physics, AP Environmental Science..." required></textarea>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">STEM Experience</div>
+        <div class="field">
+          <label>Describe your experience in STEM. <span class="req">*</span></label>
+          <textarea name="STEM Experience" placeholder="Include any research projects, science competitions (Science Olympiad, Science Fair, etc.), STEM clubs, internships, or other STEM-related activities you have been involved in..." style="min-height:130px" required></textarea>
+        </div>
+        <div class="field">
+          <label>Have you conducted any independent or school-based research? <span class="req">*</span></label>
+          <textarea name="Research Experience" placeholder="Describe the topic, your role, and any outcomes or findings. If not applicable, write N/A." required></textarea>
+        </div>
+        <div class="field">
+          <label>What STEM topics are you most passionate about and why? <span class="req">*</span></label>
+          <textarea name="STEM Passion" placeholder="This can include a specific field (e.g. neuroscience, astrophysics, biotech) and why it excites you..." required></textarea>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Leadership Experience</div>
+        <div class="field">
+          <label>Describe your leadership experience. <span class="req">*</span></label>
+          <textarea name="Leadership Experience" placeholder="Include any clubs, student government, sports teams, community organizations, or other settings where you held a leadership role or took initiative..." style="min-height:130px" required></textarea>
+        </div>
+        <div class="field">
+          <label>Describe a challenge you faced as a leader and how you handled it. <span class="req">*</span></label>
+          <textarea name="Leadership Challenge" placeholder="Focus on a specific situation — what was the challenge, what did you do, and what was the result?" required></textarea>
+        </div>
+        <div class="field">
+          <label>Why are you applying for this specific role in SNHS? <span class="req">*</span></label>
+          <textarea name="Why This Role" placeholder="Tell us what draws you to this particular position and what you hope to accomplish in it..." required></textarea>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Vision &amp; Goals</div>
+        <div class="field">
+          <label>What is one initiative or event you would like to bring to SNHS next year? <span class="req">*</span></label>
+          <textarea name="Initiative Idea" placeholder="Describe your idea and how you would execute it as part of the executive board..." required></textarea>
+        </div>
+        <div class="field">
+          <label>Is there anything else you would like the selection committee to know about you?</label>
+          <textarea name="Additional Info" placeholder="Optional — share anything that wasn't covered above."></textarea>
+        </div>
+      </div>
+
+      <div class="submit-section">
+        <button class="submit-btn" type="submit" id="submit-btn">Submit Application</button>
+        <p class="submit-note">You will receive a confirmation email after submission. Good luck!</p>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById('snhs-form');
+  const success = document.getElementById('success');
+  const submitBtn = document.getElementById('submit-btn');
+  const errorBanner = document.getElementById('error-banner');
+
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting...';
+    errorBanner.style.display = 'none';
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (res.ok) {
+        form.style.display = 'none';
+        success.style.display = 'block';
+      } else {
+        throw new Error('error');
+      }
+    } catch(err) {
+      errorBanner.style.display = 'block';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit Application';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+</script>
+</body>
+</html>
